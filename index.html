@@ -69,7 +69,7 @@
   .card .sur .was { color: var(--c1); }
   .card .sur .now { color: var(--c2); }
   .card .nm { font-size: 14.5px; color: var(--ink); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .card.facts::after { content: "факти"; position: absolute; right: 8px; top: 8px; font: 700 10px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--faint); padding: 3px 6px; border-radius: 5px; }
+  .card.facts::after { content: "факти"; position: absolute; right: 8px; bottom: 8px; font: 700 10px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--faint); padding: 3px 6px; border-radius: 5px; }
   .card.unknown { background: transparent; border-style: dashed; }
   .card.unknown .sur, .card.unknown .nm { color: var(--muted); }
   .inf { font-style: italic; opacity: .75; }
@@ -442,7 +442,7 @@ function drawCards() {
     }
     el.setAttribute('aria-label', fullName(p));
     el.classList.toggle('both', mode === 'both');
-    el.innerHTML = `<div class="sur">${surnameHTML(p)}</div><div class="nm">${fld(p, 'given', p.given)} ${fld(p, 'patr', p.patr)}${p.alt ? ` <span class="dash">(${p.alt})</span>` : ''}</div>`;
+    el.innerHTML = `<div class="sur">${surnameHTML(p)}</div><div class="nm">${fld(p, 'given', p.given)} ${fld(p, 'patr', p.patr)}</div>`;
   }
 }
 
