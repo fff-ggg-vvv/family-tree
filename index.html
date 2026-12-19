@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наш рід — Шендерецькі, Усатюки, Жукови, Висоцькі</title>
+<style>
+  :root {
+    --bg: #f6f1e7; --paper: #fffdf8; --ink: #1f1c17; --muted: #6b6457; --line: #d9cfbd; --faint: #ece4d4;
+    --shend: #2c6aa8; --usat: #a8641a; --zhuk: #2d7a52; --vys: #a8326f; --bond: #6a45b8; --unk: #8a8478;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  /* hero */
+  .hero { min-height: min(92vh, 860px); display: grid; place-items: center; text-align: center; padding: 64px 24px; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background:
+      radial-gradient(900px 500px at 50% 110%, rgba(168,100,26,.10), transparent 70%),
+      radial-gradient(700px 400px at 10% 0%, rgba(44,106,168,.08), transparent 70%); }
+  .hero > div { position: relative; max-width: 860px; }
+  .kicker { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(44px, 8vw, 92px); line-height: 1; margin: 18px 0 22px; letter-spacing: -.01em; }
+  .families { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 34px; }
+  .fam { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 15px; font-weight: 600; }
+  .fam i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .morph { font-family: var(--serif); font-size: clamp(24px, 3.6vw, 36px); color: var(--muted); min-height: 1.4em; }
+  .morph b { color: var(--ink); font-weight: 600; }
+  .morph .arrow { display: inline-block; margin: 0 .35em; color: var(--muted); }
+  .morph span { transition: opacity .5s, transform .5s; display: inline-block; }
+  .morph.out span { opacity: 0; transform: translateY(8px); }
+  .stats { display: flex; justify-content: center; gap: 36px; margin-top: 40px; flex-wrap: wrap; }
+  .stat b { display: block; font-family: var(--serif); font-size: 40px; font-weight: 600; }
+  .stat span { font-size: 14px; color: var(--muted); }
+  .scroll { margin-top: 48px; display: inline-block; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--usat); padding-bottom: 2px; }
+
+  /* sections */
+  section.block { padding: 72px 24px; }
+  .head { max-width: 1180px; margin: 0 auto 28px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 4vw, 44px); margin: 0; }
+  .sub { color: var(--muted); font-size: 16px; margin: 8px 0 0; max-width: 620px; line-height: 1.5; }
+  .seg { display: inline-flex; background: var(--faint); border-radius: 12px; padding: 4px; gap: 2px; }
+  .seg button { border: 0; background: none; font: 600 14px var(--sans); color: var(--muted); padding: 9px 14px; border-radius: 9px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .seg button:focus-visible, .card:focus-visible { outline: 3px solid var(--shend); outline-offset: 2px; }
+
+  /* tree */
+  .tree-wrap { max-width: 1440px; margin: 0 auto; overflow-x: auto; padding: 8px 8px 24px; }
+  .tree { position: relative; margin: 0 auto; }
+  .gen-label { position: absolute; top: 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  svg.links { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+  svg.links path { fill: none; stroke: var(--line); stroke-width: 2; transition: stroke .25s, opacity .25s, stroke-width .25s; }
+  svg.links path.on { stroke-width: 3; }
+  .tree.focus svg.links path:not(.on) { opacity: .25; }
+
+  .card { position: absolute; width: 220px; height: 82px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+          padding: 10px 12px 10px 16px; cursor: pointer; transition: opacity .25s, box-shadow .25s, transform .25s; overflow: hidden; }
+  .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--c1); }
+  .card.woman::before { background: linear-gradient(var(--c1), var(--c2)); }
+  .card:hover { box-shadow: 0 6px 18px rgba(60,45,20,.14); transform: translateY(-1px); }
+  .tree.focus .card:not(.on) { opacity: .32; }
+  .card.sel { box-shadow: 0 0 0 3px var(--ink); }
+  .card .sur { font-family: var(--serif); font-size: 19px; font-weight: 600; white-space: nowrap; display: flex; align-items: baseline; gap: 6px; }
+  .card.woman.both .sur { font-size: 14.5px; gap: 4px; }
+  .card .sur .to { color: var(--muted); font-family: var(--sans); font-size: 14px; }
+  .card .sur .was { color: var(--c1); }
+  .card .sur .now { color: var(--c2); }
+  .card .nm { font-size: 14.5px; color: var(--ink); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card.unknown { background: transparent; border-style: dashed; }
+  .card.unknown .sur, .card.unknown .nm { color: var(--muted); }
+  .inf { font-style: italic; opacity: .75; }
+  .dash { color: var(--muted); }
+
+  .legend { max-width: 1180px; margin: 14px auto 0; display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend i { width: 18px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* drawer */
+  .drawer { position: fixed; right: 20px; top: 20px; bottom: 20px; width: 360px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+            box-shadow: 0 20px 50px rgba(40,30,10,.18); padding: 26px; transform: translateX(420px); transition: transform .35s cubic-bezier(.2,.8,.2,1); z-index: 10; overflow-y: auto; }
+  .drawer.open { transform: none; }
+  .drawer .x { position: absolute; right: 16px; top: 14px; border: 0; background: var(--faint); width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+  .drawer h3 { font-family: var(--serif); font-size: 28px; font-weight: 600; margin: 6px 0 4px; line-height: 1.15; padding-right: 30px; }
+  .drawer .role { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .drawer dl { margin: 0; display: grid; grid-template-columns: 128px 1fr; gap: 10px 12px; font-size: 15px; }
+  .drawer dt { color: var(--muted); }
+  .drawer dd { margin: 0; }
+  .drawer .lnk { background: none; border: 0; padding: 0; font: inherit; color: var(--shend); cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+  .drawer .journey { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 20px; }
+  .notes { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--faint); font-size: 15px; line-height: 1.5; }
+  .notes ul { margin: 6px 0 0; padding-left: 18px; }
+
+  /* women */
+  .women { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .w { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; cursor: pointer; transition: box-shadow .2s, transform .2s; }
+  .w:hover { box-shadow: 0 8px 22px rgba(60,45,20,.12); transform: translateY(-2px); }
+  .w .gen { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .w .name { font-family: var(--serif); font-size: 22px; font-weight: 600; margin: 6px 0 14px; }
+  .chips { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .chip { padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 15px; background: color-mix(in srgb, var(--c) 14%, white); color: color-mix(in srgb, var(--c) 80%, black); border: 1px solid color-mix(in srgb, var(--c) 35%, white); }
+  .chip.unk { --c: var(--unk); }
+  .w .arr { width: 46px; height: 12px; position: relative; }
+  .w .arr::before { content: ""; position: absolute; left: 0; right: 6px; top: 5px; height: 2px; background: var(--muted); transform-origin: left; transform: scaleX(0); transition: transform .8s .2s; }
+  .w .arr::after { content: ""; position: absolute; right: 0; top: 1px; border: 5px solid transparent; border-left: 8px solid var(--muted); border-right: 0; opacity: 0; transition: opacity .3s .9s; }
+  .w.seen .arr::before { transform: scaleX(1); }
+  .w.seen .arr::after { opacity: 1; }
+  .w .chip.after { opacity: 0; transform: translateX(-10px); transition: opacity .5s 1s, transform .5s 1s; }
+  .w.seen .chip.after { opacity: 1; transform: none; }
+  .w .via { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+
+  /* stories */
+  .stories { max-width: 1180px; margin: 0 auto; display: grid; gap: 22px; }
+  .story { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 30px 32px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; }
+  .story.small { grid-template-columns: 1fr; }
+  .story .tag { display: inline-block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+  .tag.wounded { background: #fbeedd; color: #8a4b0c; }
+  .tag.killed { background: #f3e2e6; color: #84213f; }
+  .tag.memory { background: var(--faint); color: var(--muted); }
+  .story h3 { font-family: var(--serif); font-size: 30px; font-weight: 600; margin: 12px 0 4px; line-height: 1.15; }
+  .story .rel { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+  .story p { font-size: 16.5px; line-height: 1.6; margin: 0 0 12px; }
+  .tl { list-style: none; margin: 18px 0 0; padding: 0; border-left: 2px solid var(--line); }
+  .tl li { position: relative; padding: 0 0 18px 22px; font-size: 15.5px; line-height: 1.5; }
+  .tl li::before { content: ""; position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--usat); }
+  .tl li.dead::before { background: #84213f; border-color: #84213f; }
+  .tl b { display: block; font-family: var(--serif); font-size: 18px; }
+  .doc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px; align-self: start; }
+  .doc a.scan { display: block; overflow: hidden; border-radius: 8px; border: 1px solid var(--line); }
+  .doc img { display: block; width: 100%; height: auto; transition: transform .4s; filter: sepia(.15) contrast(1.05); }
+  .doc a.scan { position: relative; cursor: zoom-in; box-shadow: 0 10px 24px rgba(60,40,10,.18); }
+  .doc a.scan::after { content: "Відкрити аркуш"; position: absolute; right: 10px; bottom: 10px; background: rgba(31,28,23,.8); color: #fff; font: 600 12px var(--sans); padding: 5px 9px; border-radius: 6px; }
+  .doc a.scan:hover img { transform: scale(1.04); }
+  .doc .cap { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+  .doc dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; font-size: 14px; margin: 14px 0 0; }
+  .doc dt { color: var(--muted); }
+  .doc dd { margin: 0; }
+  .mem { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--faint); font-size: 14.5px; line-height: 1.5; }
+  .place { max-width: 1180px; margin: 0 auto 26px; padding: 18px 22px; border-radius: 16px; border: 1px dashed var(--line); font-size: 16px; line-height: 1.6; color: var(--ink); }
+  @media (max-width: 860px) { .story { grid-template-columns: 1fr; padding: 24px; } }
+
+
+  .srcs { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .src { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .src b { font-family: var(--serif); font-size: 21px; font-weight: 600; }
+  .src p { font-size: 15.5px; line-height: 1.6; margin: 10px 0 0; }
+  .refs { max-width: 1180px; margin: 22px auto 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .refs li { font-size: 15.5px; }
+  .refs a { color: var(--shend); font-weight: 600; text-underline-offset: 3px; }
+  .refs span { color: var(--muted); margin-left: 8px; font-size: 14px; }
+  .lb { position: fixed; inset: 0; background: rgba(20,16,10,.92); z-index: 20; display: none; flex-direction: column; }
+  .lb.open { display: flex; }
+  .lb .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 20px; color: #f3ead8; font-size: 15px; }
+  .lb .bar button { border: 0; background: rgba(255,255,255,.14); color: #fff; width: 38px; height: 38px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+  .lb .view { flex: 1; overflow: auto; cursor: zoom-in; }
+  .lb .view img { display: block; max-width: 100%; max-height: 100%; margin: 0 auto; }
+  .lb .view.zoom { cursor: zoom-out; }
+  .lb .view.zoom img { max-width: none; max-height: none; width: 220%; }
+  @media (max-width: 860px) { .srcs { grid-template-columns: 1fr; } }
+
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px 24px 60px; line-height: 1.6; }
+
+  @media (max-width: 720px) {
+    .drawer { left: 10px; right: 10px; top: auto; bottom: 10px; width: auto; max-height: 70vh; transform: translateY(110%); }
+    .drawer.open { transform: none; }
+    .women { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div>
+    <div class="kicker">Родовід · п'ять поколінь</div>
+    <h1>Наш рід</h1>
+    <div class="families" id="families"></div>
+    <div class="morph" id="morph"><span></span></div>
+    <div class="stats" id="stats"></div>
+    <a class="scroll" href="#tree">Дивитися дерево ↓</a> &nbsp; <a class="scroll" href="#stories" style="border-color:var(--shend)">Історії ↓</a>
+  </div>
+</header>
+
+<section class="block" id="tree">
+  <div class="head">
+    <div>
+      <h2>Дерево</h2>
+      <p class="sub">Натисни на людину, щоб побачити її лінію предків і нащадків. Кожна комірка — прізвище, ім'я, по батькові. Прочерк означає, що це невідомо.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Прізвища жінок">
+      <button data-mode="both" aria-pressed="true">Шлях прізвища</button>
+      <button data-mode="birth" aria-pressed="false">При народженні</button>
+      <button data-mode="married" aria-pressed="false">Після шлюбу</button>
+    </div>
+  </div>
+  <div class="tree-wrap"><div class="tree" id="treeEl"><svg class="links" id="links"></svg></div></div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<section class="block" id="stories">
+  <div class="head">
+    <div>
+      <h2>Історії</h2>
+      <p class="sub">Що вдалося знайти в архівах Першої світової про братів Усатюків, синів Лукіяна. Поруч — що пам'ятає родина.</p>
+    </div>
+  </div>
+  <div class="place">
+    <b>Звідки рід.</b> У записі Юхима село вказане прямо: <b>Черемошне</b> («с. Черемшное»), Краснянська волость, Ямпільський повіт, Подільська губернія.
+    У тій самій волості в документах Першої світової трапляються й прізвища Шендерецький та Бондарчук.
+  </div>
+  <div class="stories">
+    <article class="story" id="story-yukhym">
+      <div>
+        <span class="tag wounded">Двічі поранений</span>
+        <h3>Юхим (Ефим) Лукіянович Усатюк</h3>
+        <div class="rel">Прапрадід · рядовий 41-го піхотного Селенгінського полку</div>
+        <p>Служив на Південно-Західному фронті. Архіви фіксують два окремі поранення з різницею в пів року. Обидва рази він вижив. Що було з ним після 1916 року, документи мовчать, але родина пам'ятає його вже з пораненою рукою. Його син Костянтин — батько бабусі Галини.</p>
+        <ul class="tl">
+          <li><b>1 січня 1916</b>Поранений або контужений біля села Ракитно, на висоті 298. Через передовий перев'язувальний пункт вибув зі строю. Того ж дня в тому ж полку поранений односелець Антон Лаврентійович Усатюк.</li>
+          <li><b>12 червня 1916</b>Знову поранений: прийнятий до госпіталю. Це час Брусиловського прориву.</li>
+        </ul>
+        <div class="mem">Родинна пам'ять: Юхим не міг згинати праву руку в плечі. Характеру поранень документи не вказують.</div>
+      </div>
+      <div class="doc">
+        <a class="scan" href="img/yukhym.jpg" data-full="img/yukhym.jpg" data-cap="yukhym"><img src="img/yukhym_ctx.jpg" alt="Рядок архівного списку: Усатюк Ефим Лукьянович, Подольская губ., Ямпольский уезд, Красненской вол., с. Черемшное"></a>
+        <div class="cap">Фрагмент «Списку нижніх чинів 41-го піхотного Селенгінського полку, поранених у боях з 1 по 15 січня 1916 року». У середньому рядку: «Усатюкъ Ефимъ Лукьяновичъ … Подольск. Ямпольск. Красненской вол., с. Черемшное».</div>
+        <dl>
+          <dt>Архів</dt><dd>РДВІА, ф. 16196, оп. 1, спр. 115, док. 41699</dd>
+          <dt>Друга картка</dt><dd>картотека бюро обліку втрат, коробка 3562-У</dd>
+          <dt>Ще не знайдено</dt><dd>рік народження, назва госпіталю, що було після 1916</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="story" id="story-tykhon">
+      <div>
+        <span class="tag killed">Загинув у перший місяць війни</span>
+        <h3>Тихон Лукіянович Усатюк</h3>
+        <div class="rel">Брат прапрадіда Юхима · рядовий 76-го піхотного Кубанського полку</div>
+        <p>Полк воював у складі 8-ї армії в Галицькій битві, на річках Золота й Гнила Липа. Через кілька тижнів після початку війни Тихон загинув.</p>
+        <ul class="tl">
+          <li class="dead"><b>17 серпня 1914</b>Убитий під містечком Рогатин. Якщо дата за старим стилем, як зазвичай у списках втрат, то за новим це 30 серпня — день, коли 8-ма армія увійшла в Рогатин. Стиль у документі не вказаний, тож це припущення. Того ж дня в полку загинув командир роти капітан Євгеній Унгебауер.</li>
+        </ul>
+        <div class="mem">Родинна пам'ять каже, що Тихон був поранений. Документ записує його вбитим, і пізніших виправлень до цього запису поки не знайдено.</div>
+      </div>
+      <div class="doc">
+        <a class="scan" href="img/tykhon.jpg" data-full="img/tykhon.jpg" data-cap="tykhon"><img src="img/tykhon_ctx.jpg" alt="Рядок архівного списку: рядовий Усатюк Тихон Лукьянович, Красненской вол., убит"></a>
+        <div class="cap">Фрагмент іменного списку втрат 76-го піхотного Кубанського полку, написаного від руки. Рядовий «Усатюкъ Тихонъ Лукьяновичъ», Краснянської волості, позначка «убитъ».</div>
+        <dl>
+          <dt>Архів</dt><dd>РДВІА, ф. 16196, оп. 1, спр. 188, док. 944</dd>
+          <dt>Дата списку</dt><dd>28 вересня 1914</dd>
+          <dt>Ще не знайдено</dt><dd>рік народження, місце поховання</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="story small" id="story-martyn">
+      <div>
+        <span class="tag memory">Лише родинна пам'ять</span>
+        <h3>Мартин Лукіянович Усатюк</h3>
+        <div class="rel">Ще один брат Юхима</div>
+        <p>За родинними переказами, жив на Уралі. Документально це поки не перевірено: без року народження в базах знаходяться лише тезки.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="sources">
+  <div class="head">
+    <div>
+      <h2>Про джерела</h2>
+      <p class="sub">Звідки ці аркуші й що вони означають.</p>
+    </div>
+  </div>
+  <div class="srcs">
+    <div class="src">
+      <b>Іменні списки втрат</b>
+      <p>Під час Першої світової кожен полк складав списки своїх убитих, поранених і зниклих безвісти. Їх надсилали до Петрограда, у спеціальне бюро («Особое делопроизводство»), яке реєструвало втрати. Писарі записували губернію, повіт, волость і село кожного солдата, тому за цими списками можна знайти родове село.</p>
+    </div>
+    <div class="src">
+      <b>Де вони зберігаються</b>
+      <p>Російський державний військово-історичний архів (РДВІА) у Москві, фонд 16196. Скани опубліковано на порталі «Пам'ять героїв Великої війни 1914–1918». Картки звідти можна відкрити за посиланнями нижче.</p>
+    </div>
+    <div class="src">
+      <b>Як читати</b>
+      <p>Документи написані дореформеною російською орфографією, з «ъ» на кінці слів. Дати подано за старим стилем: щоб отримати новий, додай 13 днів. Імена записані по-російськи: Юхим — «Ефим», Лукіян — «Лукьян».</p>
+    </div>
+  </div>
+  <ul class="refs">
+    <li><a href="https://gwar.mil.ru/heroes/chelovek_donesenie10550316/" target="_blank" rel="noopener">Усатюк Ефим Лукьянович — поранений 01.01.1916</a> <span>РДВІА ф. 16196 оп. 1 спр. 115</span></li>
+    <li><a href="https://gwar.mil.ru/heroes/chelovek_gospital20662814/" target="_blank" rel="noopener">Усатюк Ефим Лукьянович — прийнятий до госпіталю 12.06.1916</a> <span>картотека бюро обліку втрат, коробка 3562-У</span></li>
+    <li><a href="https://gwar.mil.ru/heroes/chelovek_donesenie12690552/" target="_blank" rel="noopener">Усатюк Тихон Лукьянович — убитий 17.08.1914 під Рогатином</a> <span>РДВІА ф. 16196 оп. 1 спр. 188</span></li>
+  </ul>
+</section>
+
+<section class="block" style="background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+  <div class="head">
+    <div>
+      <h2>Як змінювались прізвища жінок</h2>
+      <p class="sub">Виходячи заміж, жінки брали прізвище чоловіка. Так прізвища Жукових, Висоцьких і Бондарчуків влилися в рід.</p>
+    </div>
+  </div>
+  <div class="women" id="women"></div>
+</section>
+
+<footer>
+  «—» означає, що це невідомо. <span class="inf">Курсивом</span> позначено те, що виведено з імен і прізвищ родичів, а не записано прямо.<br>
+  Якщо знаєш більше, допиши: кожен прочерк можна заповнити.
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Архівний аркуш">
+  <div class="bar"><span id="lbCap"></span><button id="lbClose" aria-label="Закрити">×</button></div>
+  <div class="view" id="lbView"><img id="lbImg" alt=""></div>
+</div>
+<aside class="drawer" id="drawer" aria-live="polite">
+  <button class="x" id="close" aria-label="Закрити">×</button>
+  <div id="drawerBody"></div>
+</aside>
+
+<script>
+const FAM = {
+  shend: { name: 'Шендерецькі', color: 'var(--shend)' },
+  usat:  { name: 'Усатюки',     color: 'var(--usat)'  },
+  zhuk:  { name: 'Жукови',      color: 'var(--zhuk)'  },
+  vys:   { name: 'Висоцькі',    color: 'var(--vys)'   },
+  bond:  { name: 'Бондарчуки',  color: 'var(--bond)'  },
+  unk:   { name: 'невідомо',    color: 'var(--unk)'   },
+};
+
+// sex, given name, patronymic, surname at birth, surname after marriage (women), parents, notes.
+// inf: fields derived from relatives (a father's name gives the patronymic, a husband's surname the married one).
+const P = {
+  serhii:     { sex: 'm', given: 'Сергій',    patr: 'Герасимович',  birth: ['Шендерецький', 'shend'], father: 'gerasym', mother: 'halyna', inf: ['patr', 'birth'] },
+  oleksandr:  { sex: 'm', given: 'Олександр', patr: 'Герасимович',  birth: ['Шендерецький', 'shend'], father: 'gerasym', mother: 'halyna', inf: ['patr', 'birth'] },
+  valentyna:  { sex: 'f', given: 'Валентина', patr: 'Герасимівна',  birth: ['Шендерецька', 'shend'],  father: 'gerasym', mother: 'halyna', inf: ['patr', 'birth'] },
+
+  gerasym:    { sex: 'm', given: 'Герасим',   patr: 'Кирилович',    birth: ['Шендерецький', 'shend'], father: 'kyrylo', mother: 'yeva', inf: ['patr'] },
+  halyna:     { sex: 'f', given: 'Галина',    patr: 'Костянтинівна', birth: ['Усатюк', 'usat'], married: ['Шендерецька', 'shend'], father: 'kostU', mother: 'lidia', inf: ['patr'] },
+
+  kyrylo:     { sex: 'm', given: 'Кирило',    patr: 'Ількович',     birth: ['Шендерецький', 'shend'], father: 'ilko', mother: 'kyryloMother', inf: ['patr'] },
+  yeva:       { sex: 'f', given: 'Єва',       patr: null,           birth: ['Бондарчук', 'bond'], married: ['Шендерецька', 'shend'], father: 'yevaFather', mother: 'yevaMother' },
+  kostU:      { sex: 'm', given: 'Костянтин', patr: 'Юхимович',     birth: ['Усатюк', 'usat'], father: 'yukhym', mother: 'teklia', inf: ['patr'] },
+  lidia:      { sex: 'f', given: 'Лідія',     patr: 'Костянтинівна', birth: ['Жукова', 'zhuk'], married: ['Усатюк', 'usat'], father: 'kostZ', mother: 'oleksandra', inf: ['patr'] },
+
+  ilko:       { sex: 'm', given: 'Ілько',     patr: null, birth: ['Шендерецький', 'shend'], father: 'ilkoFather', mother: 'ilkoMother' },
+  kyryloMother:{ sex: 'f', given: null,       patr: null, birth: null, married: ['Шендерецька', 'shend'], inf: ['married'] },
+  yevaFather: { sex: 'm', given: null,        patr: null, birth: ['Бондарчук', 'bond'], inf: ['birth'] },
+  yevaMother: { sex: 'f', given: null,        patr: null, birth: null, married: ['Бондарчук', 'bond'], inf: ['married'] },
+  yukhym:     { sex: 'm', given: 'Юхим',      alt: 'Ефим, Юхтим', patr: 'Лукіянович', birth: ['Усатюк', 'usat'], father: 'lukian', mother: 'tetiana', inf: ['patr'],
+                place: 'с. Черемошне, Краснянська волость, Ямпільський повіт, Подільська губернія',
+                story: 'story-yukhym',
+                notes: ['Двічі поранений у Першу світову: 1 січня і 12 червня 1916.', 'Брати: Тихон (загинув 17 серпня 1914 під Рогатином) і Мартин (за переказами, жив на Уралі).', 'Не міг згинати праву руку в плечі.'] },
+  teklia:     { sex: 'f', given: 'Текля',     patr: 'Федорівна',    birth: ['Висоцька', 'vys'], married: ['Усатюк', 'usat'], father: 'fedir', mother: 'yevdokia', inf: ['patr'],
+                notes: ['Можливо, сестра: Єфросінія (Франя). Не підтверджено.'] },
+  kostZ:      { sex: 'm', given: 'Костянтин', patr: null, birth: ['Жуков', 'zhuk'], father: 'kostZFather', mother: 'kostZMother' },
+  oleksandra: { sex: 'f', given: 'Олександра', patr: 'Михайлівна',  birth: null, married: ['Жукова', 'zhuk'], father: 'mykhailo', mother: 'oleksandraMother', inf: ['patr'] },
+
+  ilkoFather: { sex: 'm', given: null, patr: null, birth: ['Шендерецький', 'shend'], inf: ['birth'] },
+  ilkoMother: { sex: 'f', given: null, patr: null, birth: null, married: ['Шендерецька', 'shend'], inf: ['married'] },
+  lukian:     { sex: 'm', given: 'Лукіян', patr: null, birth: ['Усатюк', 'usat'] },
+  tetiana:    { sex: 'f', given: 'Тетяна', patr: null, birth: null, married: ['Усатюк', 'usat'] },
+  fedir:      { sex: 'm', given: 'Федір',  patr: null, birth: ['Висоцький', 'vys'] },
+  yevdokia:   { sex: 'f', given: 'Євдокія', patr: null, birth: null, married: ['Висоцька', 'vys'] },
+  kostZFather:{ sex: 'm', given: null, patr: null, birth: ['Жуков', 'zhuk'], inf: ['birth'] },
+  kostZMother:{ sex: 'f', given: null, patr: null, birth: null, married: ['Жукова', 'zhuk'], inf: ['married'] },
+  mykhailo:   { sex: 'm', given: 'Михайло', patr: null, birth: null },
+  oleksandraMother: { sex: 'f', given: null, patr: null, birth: null, married: null },
+};
+
+const GEN = ['Їхні діти', 'Дідусь і бабуся', 'Прадіди', 'Прапрадіди', 'Прапрапрадіди'];
+const ROLE = { m: ['Син Герасима і Галини', 'Дідусь', 'Прадід', 'Прапрадід', 'Прапрапрадід'], f: ['Донька Герасима і Галини', 'Бабуся', 'Прабабуся', 'Прапрабабуся', 'Прапрапрабабуся'] };
+const role = id => ROLE[P[id].sex][pos[id].g];
+const CHILDREN = ['serhii', 'oleksandr', 'valentyna'];
+for (const [id, p] of Object.entries(P)) { p.id = id; p.inf = p.inf || []; p.children = []; }
+for (const p of Object.values(P)) for (const k of ['father', 'mother']) if (p[k]) P[p[k]].children.push(p.id);
+const known = p => !!(p.given || p.patr || p.birth);
+const isUnknown = p => !p.given;
+
+const D = '—';
+const fld = (p, k, text) => text ? (p.inf.includes(k) ? `<span class="inf">${text}</span>` : text) : `<span class="dash">${D}</span>`;
+const surBirth = p => fld(p, 'birth', p.birth && p.birth[0]);
+const surMarried = p => fld(p, 'married', p.married && p.married[0]);
+const famOf = s => s ? FAM[s[1]].color : FAM.unk.color;
+const plain = p => [p.married ? (p.married[0] || D) : (p.birth ? p.birth[0] : D), p.given || D, p.patr || D].join(' ');
+const fullName = p => {
+  const s = p.sex === 'f' && 'married' in p ? `${p.birth ? p.birth[0] : D} → ${p.married ? p.married[0] : D}` : (p.birth ? p.birth[0] : D);
+  return `${s} ${p.given || D} ${p.patr || D}`;
+};
+
+let mode = 'both';
+function surnameHTML(p) {
+  if (p.sex !== 'f' || !('married' in p)) return `<span>${surBirth(p)}</span>`;
+  if (mode === 'birth') return `<span class="was">${surBirth(p)}</span>`;
+  if (mode === 'married') return `<span class="now">${surMarried(p)}</span>`;
+  return `<span class="was">${surBirth(p)}</span><span class="to">→</span><span class="now">${surMarried(p)}</span>`;
+}
+
+// ---- layout: ancestors fan out to the right, the children sit left of the couple
+const CW = 220, CH = 82, COL = 286, ROW = 100, TOP = 40;
+const pos = {};
+let slot = 0;
+function place(id, g) {
+  const p = P[id];
+  const parents = [p.father, p.mother].filter(Boolean);
+  let y;
+  if (parents.length) { const ys = parents.map(q => place(q, g + 1)); y = (Math.min(...ys) + Math.max(...ys)) / 2; }
+  else { y = TOP + slot * ROW; slot++; }
+  pos[id] = { x: g * COL, y, g };
+  return y;
+}
+place('gerasym', 1); slot += .25; place('halyna', 1);
+const mid = (pos.gerasym.y + pos.halyna.y) / 2;
+CHILDREN.forEach((id, i) => pos[id] = { x: 0, y: mid + (i - (CHILDREN.length - 1) / 2) * ROW, g: 0 });
+
+const treeEl = document.getElementById('treeEl');
+const svg = document.getElementById('links');
+const W = 4 * COL + CW, H = Math.max(...Object.values(pos).map(v => v.y)) + CH + 10;
+treeEl.style.width = W + 'px'; treeEl.style.height = H + 'px';
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+GEN.forEach((label, g) => { const el = document.createElement('div'); el.className = 'gen-label'; el.style.left = g * COL + 'px'; el.textContent = label; treeEl.appendChild(el); });
+
+const cards = {};
+function drawCards() {
+  for (const [id, p] of Object.entries(P)) {
+    let el = cards[id];
+    if (!el) {
+      el = cards[id] = document.createElement('div');
+      el.className = 'card' + (p.sex === 'f' && 'married' in p ? ' woman' : '') + (isUnknown(p) ? ' unknown' : '');
+      el.tabIndex = 0; el.setAttribute('role', 'button');
+      el.style.left = pos[id].x + 'px'; el.style.top = pos[id].y + 'px';
+      el.style.setProperty('--c1', famOf(p.birth));
+      el.style.setProperty('--c2', famOf(p.married !== undefined ? p.married : p.birth));
+      el.addEventListener('click', () => select(id));
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(id); } });
+      treeEl.appendChild(el);
+    }
+    el.setAttribute('aria-label', fullName(p));
+    el.classList.toggle('both', mode === 'both');
+    el.innerHTML = `<div class="sur">${surnameHTML(p)}</div><div class="nm">${fld(p, 'given', p.given)} ${fld(p, 'patr', p.patr)}${p.alt ? ` <span class="dash">(${p.alt})</span>` : ''}</div>`;
+  }
+}
+
+const links = [];
+function drawLinks() {
+  for (const [id, p] of Object.entries(P)) for (const k of ['father', 'mother']) {
+    if (!p[k]) continue;
+    const a = pos[id], b = pos[p[k]];
+    const x1 = a.x + CW, y1 = a.y + CH / 2, x2 = b.x, y2 = b.y + CH / 2, xm = (x1 + x2) / 2;
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', `M${x1},${y1} C${xm},${y1} ${xm},${y2} ${x2},${y2}`);
+    path.dataset.a = id; path.dataset.b = p[k];
+    svg.appendChild(path); links.push(path);
+  }
+}
+
+const ancestors = (id, s = new Set()) => { for (const k of ['father', 'mother']) { const q = P[id][k]; if (q) { s.add(q); ancestors(q, s); } } return s; };
+const descendants = (id, s = new Set()) => { for (const c of P[id].children) { s.add(c); descendants(c, s); } return s; };
+
+let selected = null;
+function select(id) {
+  if (selected === id) return clearSel();
+  selected = id;
+  const on = new Set([id, ...ancestors(id), ...descendants(id)]);
+  treeEl.classList.add('focus');
+  for (const [k, el] of Object.entries(cards)) { el.classList.toggle('on', on.has(k)); el.classList.toggle('sel', k === id); }
+  for (const l of links) {
+    const lit = on.has(l.dataset.a) && on.has(l.dataset.b);
+    l.classList.toggle('on', lit);
+    l.style.stroke = lit ? famOf(P[l.dataset.b].birth || P[l.dataset.b].married) : '';
+  }
+  openDrawer(id);
+  history.replaceState(null, '', '#' + id);
+}
+function clearSel() {
+  selected = null; treeEl.classList.remove('focus');
+  for (const el of Object.values(cards)) el.classList.remove('on', 'sel');
+  for (const l of links) { l.classList.remove('on'); l.style.stroke = ''; }
+  document.getElementById('drawer').classList.remove('open');
+  history.replaceState(null, '', location.pathname);
+}
+
+function who(id) {
+  if (!id) return `<span class="dash">${D}</span>`;
+  const p = P[id];
+  return `<button class="lnk" data-go="${id}">${plain(p)}</button>`;
+}
+function openDrawer(id) {
+  const p = P[id];
+  const isWife = p.sex === 'f' && 'married' in p;
+  const rows = [
+    ['Прізвище', isWife ? null : surBirth(p)],
+    ["Ім'я", fld(p, 'given', p.given) + (p.alt ? ` <span class="dash">(також ${p.alt})</span>` : '')],
+    ['По батькові', fld(p, 'patr', p.patr)],
+    ['Батько', who(p.father)], ['Мати', who(p.mother)],
+    [p.children.length > 1 ? 'Діти' : 'Дитина в дереві', p.children.map(who).join('<br>') || null],
+    ['Звідки', p.place || null],
+  ].filter(r => r[1] !== null);
+  const journey = isWife ? `<div class="journey">
+      <span class="chip" style="--c:${famOf(p.birth)}">${surBirth(p)}</span><span class="dash">→</span>
+      <span class="chip" style="--c:${famOf(p.married)}">${surMarried(p)}</span></div>` : '';
+  document.getElementById('drawerBody').innerHTML = `
+    <div class="kicker">${role(id)}</div>
+    <h3>${p.given || D} ${p.patr || ''}</h3>
+    <div class="role">${isWife ? 'Прізвище при народженні і після шлюбу' : ''}</div>
+    ${journey}
+    <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    ${p.notes ? `<div class="notes"><b>Нотатки</b><ul>${p.notes.map(n => `<li>${n}</li>`).join('')}</ul></div>` : ''}
+    ${p.story ? `<p style="margin-top:16px"><a class="lnk" href="#${p.story}" style="color:var(--shend)">Читати історію →</a></p>` : ''}
+    ${p.inf.length ? `<p class="sub" style="font-size:13px;margin-top:18px">Курсивом — виведено з імен і прізвищ родичів.</p>` : ''}`;
+  document.getElementById('drawer').classList.add('open');
+}
+document.getElementById('drawerBody').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { select(b.dataset.go); cards[b.dataset.go].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' }); } });
+document.getElementById('close').addEventListener('click', clearSel);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') clearSel(); });
+
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  drawCards();
+}));
+
+// ---- hero
+const used = [...new Set(Object.values(P).flatMap(p => [p.birth, p.married]).filter(Boolean).map(s => s[1]))].filter(f => f !== 'unk');
+document.getElementById('families').innerHTML = used.map(f => `<span class="fam"><i style="background:${FAM[f].color}"></i>${FAM[f].name}</span>`).join('');
+const wives = Object.values(P).filter(p => p.sex === 'f' && 'married' in p && p.given).sort((a, b) => pos[a.id].g - pos[b.id].g);
+const people = Object.values(P).filter(p => p.given).length;
+document.getElementById('stats').innerHTML = [
+  [5, 'поколінь'], [people, 'відомих імен'], [wives.length, 'жінок змінили прізвище'],
+].map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
+const morph = document.getElementById('morph');
+let mi = 0;
+function morphNext() {
+  const p = wives[mi++ % wives.length];
+  morph.classList.add('out');
+  setTimeout(() => {
+    morph.querySelector('span').innerHTML = `${p.given}: <b style="color:${famOf(p.birth)}">${p.birth ? p.birth[0] : D}</b><span class="arrow">→</span><b style="color:${famOf(p.married)}">${p.married[0]}</b>`;
+    morph.classList.remove('out');
+  }, 450);
+}
+morphNext(); setInterval(morphNext, 2800);
+
+// ---- women
+document.getElementById('women').innerHTML = wives.map(p => {
+  const husband = P[p.children[0]] && P[P[p.children[0]].father];
+  return `<div class="w" data-go="${p.id}">
+    <div class="gen">${role(p.id)}</div>
+    <div class="name">${p.given} ${p.patr ? fld(p, 'patr', p.patr) : `<span class="dash">${D}</span>`}</div>
+    <div class="chips">
+      <span class="chip ${p.birth ? '' : 'unk'}" style="--c:${famOf(p.birth)}">${p.birth ? p.birth[0] : D}</span>
+      <span class="arr"></span>
+      <span class="chip after" style="--c:${famOf(p.married)}">${p.married[0]}</span>
+    </div>
+    ${husband ? `<div class="via">чоловік: ${plain(husband)}</div>` : ''}
+  </div>`;
+}).join('');
+document.querySelectorAll('.w').forEach(el => el.addEventListener('click', () => {
+  const id = el.dataset.go; document.getElementById('tree').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => select(id), 500);
+}));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('seen'); }), { threshold: .4 });
+document.querySelectorAll('.w').forEach(el => io.observe(el));
+
+// ---- legend
+document.getElementById('legend').innerHTML = used.map(f => `<span><i style="background:${FAM[f].color}"></i>${FAM[f].name}</span>`).join('')
+  + `<span><i style="background:linear-gradient(90deg,var(--zhuk),var(--usat))"></i>смуга жінки: рід при народженні → рід чоловіка</span>`;
+
+
+// ---- archive sheets
+const CAPS = {
+  yukhym: 'Список поранених 41-го Селенгінського полку, 1–15 січня 1916. РДВІА, ф. 16196, оп. 1, спр. 115. Натисни на аркуш, щоб збільшити.',
+  tykhon: 'Іменний список втрат 76-го Кубанського полку, 28 вересня 1914. РДВІА, ф. 16196, оп. 1, спр. 188. Натисни на аркуш, щоб збільшити.',
+};
+const lb = document.getElementById('lb'), lbView = document.getElementById('lbView');
+document.querySelectorAll('a.scan').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('lbImg').src = a.dataset.full;
+  document.getElementById('lbImg').alt = a.querySelector('img').alt;
+  document.getElementById('lbCap').textContent = CAPS[a.dataset.cap];
+  lbView.classList.remove('zoom'); lb.classList.add('open');
+}));
+lbView.addEventListener('click', () => lbView.classList.toggle('zoom'));
+document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+drawLinks(); drawCards();
+if (location.hash && P[location.hash.slice(1)]) select(location.hash.slice(1));
+</script>
+</body>
+</html>
