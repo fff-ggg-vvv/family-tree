@@ -56,7 +56,7 @@
   svg.links path.on { stroke-width: 3; }
   .tree.focus svg.links path:not(.on) { opacity: .25; }
 
-  .card { position: absolute; width: 220px; height: 92px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+  .card { position: absolute; width: 220px; height: 82px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
           padding: 10px 12px 10px 16px; cursor: pointer; transition: opacity .25s, box-shadow .25s, transform .25s; overflow: hidden; }
   .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--c1); }
   .card.woman::before { background: linear-gradient(var(--c1), var(--c2)); }
@@ -181,7 +181,7 @@
     <div class="families" id="families"></div>
     <div class="morph" id="morph"><span></span></div>
     <div class="stats" id="stats"></div>
-    <a class="scroll" href="#tree">Дивитися дерево ↓</a> &nbsp; <a class="scroll" href="#stories" style="border-color:var(--shend)">Історії ↓</a>
+    <a class="scroll" href="#tree">Дивитися дерево ↓</a> &nbsp; <a class="scroll" href="#stories" style="border-color:var(--shend)">Факти ↓</a>
   </div>
 </header>
 
@@ -204,8 +204,8 @@
 <section class="block" id="stories">
   <div class="head">
     <div>
-      <h2>Історії</h2>
-      <p class="sub">Що вдалося знайти в архівах Першої світової про братів Усатюків, синів Лукіяна. Поруч — що пам'ятає родина.</p>
+      <h2>Факти</h2>
+      <p class="sub">Що знайдено в архівах і що пам'ятає родина. Біля кожного факту вказано, звідки він.</p>
     </div>
   </div>
   <div class="place">
@@ -264,6 +264,32 @@
         <h3>Мартин Лукіянович Усатюк</h3>
         <div class="rel">Ще один брат Юхима</div>
         <p>За родинними переказами, жив на Уралі. Документально це поки не перевірено: без року народження в базах знаходяться лише тезки.</p>
+      </div>
+    </article>
+    <article class="story small">
+      <div>
+        <span class="tag memory">Зі слів бабусі Галини</span>
+        <h3>Єфросінія (Франя)</h3>
+        <div class="rel">Сестра прапрабабусі Теклі Федорівни Висоцької (Усатюк)</div>
+        <p>У Теклі була сестра Єфросінія, яку в родині називали Франя.</p>
+      </div>
+    </article>
+
+    <article class="story small">
+      <div>
+        <span class="tag memory">Родинна пам'ять</span>
+        <h3>Гриша (Григорій) Усатюк</h3>
+        <div class="rel">Брат прадіда Костянтина Юхимовича Усатюка</div>
+        <p>У дідуся Кості, батька бабусі Галини, був брат Гриша.</p>
+      </div>
+    </article>
+
+    <article class="story small">
+      <div>
+        <span class="tag memory">Що можна перевірити</span>
+        <h3>Могила Єви під Москвою</h3>
+        <div class="rel">Прабабуся Єва, уроджена Бондарчук (Шендерецька)</div>
+        <p>Єва похована під Москвою, в селищі Жильово (Жильов) Каширського району. На надгробку може бути її по батькові. З нього можна дізнатися, як звали її батька, бо зараз у дереві він — прочерк.</p>
       </div>
     </article>
   </div>
@@ -342,10 +368,8 @@ const P = {
   halyna:     { sex: 'f', given: 'Галина',    patr: 'Костянтинівна', birth: ['Усатюк', 'usat'], married: ['Шендерецька', 'shend'], father: 'kostU', mother: 'lidia', inf: ['patr'] },
 
   kyrylo:     { sex: 'm', given: 'Кирило',    patr: 'Ількович',     birth: ['Шендерецький', 'shend'], father: 'ilko', mother: 'kyryloMother', inf: ['patr'] },
-  yeva:       { sex: 'f', given: 'Єва',       patr: null,           birth: ['Бондарчук', 'bond'], married: ['Шендерецька', 'shend'], father: 'yevaFather', mother: 'yevaMother',
-                notes: ['Похована під Москвою: селище Жильово (Жильов), Каширський район.', 'На надгробку може бути її по батькові. З нього можна дізнатися, як звали її батька.'] },
-  kostU:      { sex: 'm', given: 'Костянтин', patr: 'Юхимович',     birth: ['Усатюк', 'usat'], father: 'yukhym', mother: 'teklia', inf: ['patr'],
-                notes: ['Брат: Гриша (Григорій) Усатюк.'] },
+  yeva:       { sex: 'f', given: 'Єва',       patr: null,           birth: ['Бондарчук', 'bond'], married: ['Шендерецька', 'shend'], father: 'yevaFather', mother: 'yevaMother' },
+  kostU:      { sex: 'm', given: 'Костянтин', patr: 'Юхимович',     birth: ['Усатюк', 'usat'], father: 'yukhym', mother: 'teklia', inf: ['patr'] },
   lidia:      { sex: 'f', given: 'Лідія',     patr: 'Костянтинівна', birth: ['Жукова', 'zhuk'], married: ['Усатюк', 'usat'], father: 'kostZ', mother: 'oleksandra', inf: ['patr'] },
 
   ilko:       { sex: 'm', given: 'Ілько',     patr: null, birth: ['Шендерецький', 'shend'], father: 'ilkoFather', mother: 'ilkoMother' },
@@ -357,7 +381,7 @@ const P = {
                 story: 'story-yukhym',
                 notes: ['Двічі поранений у Першу світову: 1 січня і 12 червня 1916.', 'Брати: Тихон (загинув 17 серпня 1914 під Рогатином) і Мартин (за переказами, жив на Уралі).', 'Не міг згинати праву руку в плечі.'] },
   teklia:     { sex: 'f', given: 'Текля',     patr: 'Федорівна',    birth: ['Висоцька', 'vys'], married: ['Усатюк', 'usat'], father: 'fedir', mother: 'yevdokia', inf: ['patr'],
-                notes: ['Сестра: Єфросінія, її називали Франя. Зі слів бабусі Галини.'] },
+                },
   kostZ:      { sex: 'm', given: 'Костянтин', patr: null, birth: ['Жуков', 'zhuk'], father: 'kostZFather', mother: 'kostZMother' },
   oleksandra: { sex: 'f', given: 'Олександра', patr: 'Михайлівна',  birth: null, married: ['Жукова', 'zhuk'], father: 'mykhailo', mother: 'oleksandraMother', inf: ['patr'] },
 
@@ -402,7 +426,7 @@ function surnameHTML(p) {
 }
 
 // ---- layout: ancestors fan out to the right, the children sit left of the couple
-const CW = 220, CH = 92, COL = 286, ROW = 100, TOP = 40;
+const CW = 220, CH = 82, COL = 286, ROW = 100, TOP = 40;
 const pos = {};
 let slot = 0;
 function place(id, g) {
@@ -431,7 +455,7 @@ function drawCards() {
     let el = cards[id];
     if (!el) {
       el = cards[id] = document.createElement('div');
-      el.className = 'card' + (p.notes ? ' facts' : '') + (p.sex === 'f' && 'married' in p ? ' woman' : '') + (isUnknown(p) ? ' unknown' : '');
+      el.className = 'card' + (p.sex === 'f' && 'married' in p ? ' woman' : '') + (isUnknown(p) ? ' unknown' : '');
       el.tabIndex = 0; el.setAttribute('role', 'button');
       el.style.left = pos[id].x + 'px'; el.style.top = pos[id].y + 'px';
       el.style.setProperty('--c1', famOf(p.birth));
@@ -511,7 +535,7 @@ function openDrawer(id) {
     ${journey}
     <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     ${p.notes ? `<div class="notes"><b>Факти</b><ul>${p.notes.map(n => `<li>${n}</li>`).join('')}</ul></div>` : ''}
-    ${p.story ? `<p style="margin-top:16px"><a class="lnk" href="#${p.story}" style="color:var(--shend)">Читати історію →</a></p>` : ''}
+    ${p.story ? `<p style="margin-top:16px"><a class="lnk" href="#${p.story}" style="color:var(--shend)">Читати факти →</a></p>` : ''}
     ${p.inf.length ? `<p class="sub" style="font-size:13px;margin-top:18px">Курсивом — виведено з імен і прізвищ родичів.</p>` : ''}`;
   document.getElementById('drawer').classList.add('open');
 }
