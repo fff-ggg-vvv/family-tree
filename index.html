@@ -56,7 +56,7 @@
   svg.links path.on { stroke-width: 3; }
   .tree.focus svg.links path:not(.on) { opacity: .25; }
 
-  .card { position: absolute; width: 220px; height: 82px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+  .card { position: absolute; width: 220px; height: 92px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
           padding: 10px 12px 10px 16px; cursor: pointer; transition: opacity .25s, box-shadow .25s, transform .25s; overflow: hidden; }
   .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--c1); }
   .card.woman::before { background: linear-gradient(var(--c1), var(--c2)); }
@@ -402,7 +402,7 @@ function surnameHTML(p) {
 }
 
 // ---- layout: ancestors fan out to the right, the children sit left of the couple
-const CW = 220, CH = 82, COL = 286, ROW = 100, TOP = 40;
+const CW = 220, CH = 92, COL = 286, ROW = 100, TOP = 40;
 const pos = {};
 let slot = 0;
 function place(id, g) {
