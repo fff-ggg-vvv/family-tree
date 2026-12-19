@@ -69,6 +69,7 @@
   .card .sur .was { color: var(--c1); }
   .card .sur .now { color: var(--c2); }
   .card .nm { font-size: 14.5px; color: var(--ink); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card.facts::after { content: "факти"; position: absolute; right: 8px; top: 8px; font: 700 10px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--faint); padding: 3px 6px; border-radius: 5px; }
   .card.unknown { background: transparent; border-style: dashed; }
   .card.unknown .sur, .card.unknown .nm { color: var(--muted); }
   .inf { font-style: italic; opacity: .75; }
@@ -341,8 +342,10 @@ const P = {
   halyna:     { sex: 'f', given: 'Галина',    patr: 'Костянтинівна', birth: ['Усатюк', 'usat'], married: ['Шендерецька', 'shend'], father: 'kostU', mother: 'lidia', inf: ['patr'] },
 
   kyrylo:     { sex: 'm', given: 'Кирило',    patr: 'Ількович',     birth: ['Шендерецький', 'shend'], father: 'ilko', mother: 'kyryloMother', inf: ['patr'] },
-  yeva:       { sex: 'f', given: 'Єва',       patr: null,           birth: ['Бондарчук', 'bond'], married: ['Шендерецька', 'shend'], father: 'yevaFather', mother: 'yevaMother' },
-  kostU:      { sex: 'm', given: 'Костянтин', patr: 'Юхимович',     birth: ['Усатюк', 'usat'], father: 'yukhym', mother: 'teklia', inf: ['patr'] },
+  yeva:       { sex: 'f', given: 'Єва',       patr: null,           birth: ['Бондарчук', 'bond'], married: ['Шендерецька', 'shend'], father: 'yevaFather', mother: 'yevaMother',
+                notes: ['Похована під Москвою: селище Жильово (Жильов), Каширський район.', 'На надгробку може бути її по батькові. З нього можна дізнатися, як звали її батька.'] },
+  kostU:      { sex: 'm', given: 'Костянтин', patr: 'Юхимович',     birth: ['Усатюк', 'usat'], father: 'yukhym', mother: 'teklia', inf: ['patr'],
+                notes: ['Брат: Гриша (Григорій) Усатюк.'] },
   lidia:      { sex: 'f', given: 'Лідія',     patr: 'Костянтинівна', birth: ['Жукова', 'zhuk'], married: ['Усатюк', 'usat'], father: 'kostZ', mother: 'oleksandra', inf: ['patr'] },
 
   ilko:       { sex: 'm', given: 'Ілько',     patr: null, birth: ['Шендерецький', 'shend'], father: 'ilkoFather', mother: 'ilkoMother' },
@@ -354,7 +357,7 @@ const P = {
                 story: 'story-yukhym',
                 notes: ['Двічі поранений у Першу світову: 1 січня і 12 червня 1916.', 'Брати: Тихон (загинув 17 серпня 1914 під Рогатином) і Мартин (за переказами, жив на Уралі).', 'Не міг згинати праву руку в плечі.'] },
   teklia:     { sex: 'f', given: 'Текля',     patr: 'Федорівна',    birth: ['Висоцька', 'vys'], married: ['Усатюк', 'usat'], father: 'fedir', mother: 'yevdokia', inf: ['patr'],
-                notes: ['Можливо, сестра: Єфросінія (Франя). Не підтверджено.'] },
+                notes: ['Сестра: Єфросінія, її називали Франя. Зі слів бабусі Галини.'] },
   kostZ:      { sex: 'm', given: 'Костянтин', patr: null, birth: ['Жуков', 'zhuk'], father: 'kostZFather', mother: 'kostZMother' },
   oleksandra: { sex: 'f', given: 'Олександра', patr: 'Михайлівна',  birth: null, married: ['Жукова', 'zhuk'], father: 'mykhailo', mother: 'oleksandraMother', inf: ['patr'] },
 
@@ -428,7 +431,7 @@ function drawCards() {
     let el = cards[id];
     if (!el) {
       el = cards[id] = document.createElement('div');
-      el.className = 'card' + (p.sex === 'f' && 'married' in p ? ' woman' : '') + (isUnknown(p) ? ' unknown' : '');
+      el.className = 'card' + (p.notes ? ' facts' : '') + (p.sex === 'f' && 'married' in p ? ' woman' : '') + (isUnknown(p) ? ' unknown' : '');
       el.tabIndex = 0; el.setAttribute('role', 'button');
       el.style.left = pos[id].x + 'px'; el.style.top = pos[id].y + 'px';
       el.style.setProperty('--c1', famOf(p.birth));
@@ -507,7 +510,7 @@ function openDrawer(id) {
     <div class="role">${isWife ? 'Прізвище при народженні і після шлюбу' : ''}</div>
     ${journey}
     <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-    ${p.notes ? `<div class="notes"><b>Нотатки</b><ul>${p.notes.map(n => `<li>${n}</li>`).join('')}</ul></div>` : ''}
+    ${p.notes ? `<div class="notes"><b>Факти</b><ul>${p.notes.map(n => `<li>${n}</li>`).join('')}</ul></div>` : ''}
     ${p.story ? `<p style="margin-top:16px"><a class="lnk" href="#${p.story}" style="color:var(--shend)">Читати історію →</a></p>` : ''}
     ${p.inf.length ? `<p class="sub" style="font-size:13px;margin-top:18px">Курсивом — виведено з імен і прізвищ родичів.</p>` : ''}`;
   document.getElementById('drawer').classList.add('open');
